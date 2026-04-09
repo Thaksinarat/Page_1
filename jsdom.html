@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JsDOM</title>
+</head>
+
+<body>
+    <div id="myHello">Hello</div>
+
+    <!-- input name="first" ที่มีค่า value = ทดสอบ -->
+    <input id="firstname" name="first" value="ทดสอบจ้า">
+
+    <!-- input name="interest" -->
+    <div>
+        <input type="checkbox" name="interest" value="หนังสือ">หนังสือ
+        <input type="checkbox" name="interest" value="เกม">เกม
+        <input type="checkbox" name="interest" value="กีฬา">กีฬา
+    </div>
+
+    <!-- ปุ่มส่งสิ่งที่สนใจ -->
+    <button onclick="submitInterest()">ส่งสิ่งที่สนใจ</button>
+
+    <!-- รายการแสดงสิ่งที่สนใจ -->
+    <div>
+        <h1>สิ่งที่สนใจ</h1>
+        <!-- จะแสดงข้อความที่เราสนใจด้วย JS -->
+        <div id="interestContent">
+
+        </div>
+    </div>
+
+    <!-- ปุ่มเพื่อทดสอบ event onClick -->
+    <div>
+        <!-- สีม่วง ๆ นี่คือ Function ที่จะถูกสร้างไว้ใน Javascript -->
+        <button onclick="buttonClick()">Click</button>
+    </div>
+    <div>
+        <!-- สีม่วง ๆ นี่คือ Function ที่จะถูกสร้างไว้ใน Javascript -->
+        <button id="submit_btn" onclick="submitData()">ส่งข้อมูล</button>
+    </div>
+
+    <!-- การดึงค่าจาก tag -->
+    <div id="hello_myname">Hello <span style="display: none;">My name</span></div>
+
+    <!-- สร้างหน้าเว็บใหม่ด้วย JS -->
+    <div id="mycontent">
+        🌟 HTML ใหม่
+    </div>
+
+    <!-- เพิ่มเติม: การทำปุ่มให้ Disable -->
+    <div>
+        <!-- สีม่วง ๆ นี่คือ Function ที่จะถูกสร้างไว้ใน Javascript -->
+        <button id="submit_btn">ส่งข้อมูล</button>
+    </div>
+
+    <!-- เพิ่มเติม: การ Link ไปยังลิงค์อื่น -->
+    <div>
+        <a id="thisLink" href="https://www.youtube.com/" target="_blank">to youtube</a>
+    </div>
+
+    <!-- แสดงผลใน control -->
+    <script>
+        console.log('Hello');
+
+        let firstNameDOM = document.getElementById('firstname');
+        // อ้างอิงถึงตัวแปรและมีการใช้ .value เพื่อดึงเฉพาะค่าที่ถูกเก็บไว้ภายใน input
+        console.log(firstNameDOM.value);
+
+        // การเรียกแสดงค่า value แบบไม่ต้องมีการสร้างตัวแปรมารองรับ
+        // เรียกโดย id
+        console.log(document.getElementById('firstname').value);
+
+        // เรียกโดย querySelector ซึ่งจะคล้ายกับการเข้าถึง tag ต่าง ๆ ใน CSS
+        // เขียน id ลงไป
+        console.log(document.querySelector('#firstname').value);
+        // เขียน name ลงไป
+        console.log(document.querySelector('input[name="first"]').value);
+
+        // เรียกโดย querySelectorAll ในกรณีที่มี Element เดียวกันหลายตัว
+        let hobby = document.querySelectorAll('input[name="interest"]');
+        console.log("จำนวน hobby:", hobby.length); // แสดงขนาดของ hobby
+
+        // แสดงรายการ hobby ตั้งแต่ตัวที่ 0 -> hobby.length
+        for (let i = 0; i < hobby.length; i++) {
+            console.log(hobby[i].value);
+        }
+
+        // การจัดการ event
+        // สร้าง Function buttonClick()
+        function buttonClick() {
+            console.log("❇️Clicked!");
+        }
+
+        // สร้างการเข้าถึงปุ่มด้วย Id แล้วให้แทนตัวแปล btn
+        let btn = document.getElementById("submit_btn");
+        // เพิ่ม addEventListener เพื่อบอกว่าให้ btn ทำตาม Function submitData
+        btn.addEventListener('click', submitData());
+        // สร้าง Function submitData()
+        function submitData() {
+            console.log("🌿Sended!");
+            // การเพิ่ม atrribute ให้กับ element ที่เราจิ้มไว้
+            // ซึ่งจะเพิ่มให้ disabled = true;
+            btn.setAttribute('disabled', 'true');
+        }
+
+        // จิ้ม element ที่มี id เป็น hello_myname
+        const myname = document.getElementById("hello_myname");
+        // แสดง myname ออกมาตรง ๆ
+        console.log(myname);
+        // แสดง ค่าตัวอักษร ที่อยู่ใน tag ทั้งหมด
+        console.log(myname.textContent);
+        // แสดง ค่าตัวอักษร ที่อยู่ใน tag และ user เห็น
+        console.log(myname.innerText);
+        // แสดง รายละเอียดโค้ดใน tag ทั้งหมด
+        console.log(myname.innerHTML);
+
+        // การสร้างหน้าเว็บใหม่ด้วย JS
+        // 1. สร้างตัวแปลที่จะเก็บ tag HTML เอาไว้
+        let myhtml = "<ul>";
+        myhtml += "<li>" + firstNameDOM.value + "</li>";
+        myhtml += "</ul>";
+
+        // 2. ลองแสดงรายละเอียดโค้ดใน tag 
+        console.log(document.getElementById("mycontent").innerHTML = myhtml);
+        // 3. แทนที่ mycontent ด้วย myhtml ที่เขียนใหม่
+        document.getElementById("mycontent").innerHTML = myhtml;
+
+        // การสร้าง CSS ใหม่ด้วย JS
+        // 1. สร้างตัวแปร setCSS 
+        let setCSS = document.getElementById("myHello");
+        // 2. การตั้งค่า CSS ใหม่
+        setCSS.style.background = "blue";
+        setCSS.style.color = "yellow";
+        setCSS.style.fontSize = "24px";
+        setCSS.style.fontWeight = "bold";
+        setCSS.style.padding = "8px";
+        setCSS.style.textAlign = "center";
+
+        // สร้างตัวแปรแทน thisLink
+        let thisLinkDOM = document.getElementById("thisLink");
+        console.log(thisLinkDOM.getAttribute("href")); // แสดงออกมาว่ามีค่าอะไรอยู่ใน href
+        thisLinkDOM.setAttribute('href', 'https://www.google.com/'); // เปลี่ยน link ปลายทางเป็น google ก่อน
+
+        // เปลี่ยนคำใน tag a
+        let linkname = "to Google";
+        document.getElementById("thisLink").innerHTML = linkname;
+
+        // ปุ่มแสดงสิ่งที่สนใจ
+        function submitInterest() {
+            let interest = document.querySelectorAll("input[name=interest]");
+
+            // สร้างสิ่งที่น่าสนใจเป็น unordered list ตามลำดับที่ถูก checked
+            let contentHTML = "<ul>";
+            for (let j = 0; j < interest.length; j++) {
+                if (interest[j].checked) {
+                    contentHTML += "<li>" + interest[j].value + "</li>";
+                    console.log(interest[j].value);
+                }
+            }
+            contentHTML += "</ul>";
+            // แก้ไข HTML
+            document.getElementById("interestContent").innerHTML = contentHTML;
+        }
+
+    </script>
+</body>
+
+</html>
